@@ -32,6 +32,14 @@ function validate(story: string): void {
   if (story !== story.trim()) {
     throw new Error("entry must not start or end with white space");
   }
+  // A complete short story, not a fragment: at least three paragraphs
+  // (setup, turn, landing) separated by blank lines.
+  const paragraphs = story.split(/\n\s*\n/).filter((p) => p.trim().length > 0);
+  if (paragraphs.length < 3) {
+    throw new Error(
+      `entry has ${paragraphs.length} paragraphs, a complete story needs at least 3`,
+    );
+  }
 }
 
 validate(STORY);
